@@ -16,20 +16,49 @@ setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/mai
 setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/main/main.sh) && bash -c "$setup" -- lean
 ```
 
-Activate the environment in a new terminal.
+### After installation
 
-```bash
-conda activate analysis
-```
+On **lean**, skip steps marked **full**. You can use local analysis as soon as step 3 works.
 
-### Tailscale (full)
+1. **Unlock 1Password.** Keep a signed-in device or your Emergency Kit handy. Confirm your vaults have synced.
 
-Sign in to Tailscale, then choose **Settings → CLI integration → Show me how → Install Now**.
-The app provides `/usr/local/bin/tailscale`. Skip the separate Homebrew formula.
+2. **Set up Firefox.** Add [1Password for Firefox](https://addons.mozilla.org/en-US/firefox/addon/1password-x-password-manager/). Make Firefox the default if you want login links to open there. Test autofill by signing in to your email or SSO account.
 
-```bash
-type -a tailscale && tailscale status
-```
+3. **Open a new Terminal window.** Check Homebrew and Conda. If `brew` is missing, follow Homebrew’s printed `shellenv` instructions.
+
+   ```bash
+   brew --version && conda --version
+   ```
+
+4. **Connect Tailscale (full).** Allow the system extension and VPN configuration. Sign in with the account you use on your other devices.
+
+   In Tailscale, choose **Settings → CLI integration → Show me how → Install Now**. Skip the separate Homebrew formula. Check that `/usr/local/bin/tailscale` appears first.
+
+   ```bash
+   type -a tailscale && tailscale status
+   ```
+
+   Try a private service you use. If the Mac needs approval, continue with the other steps and retry after approval.
+
+5. **Sign in to GitHub (full).** Confirm the active account before cloning private repositories. Check your [Git name and email](https://docs.github.com/en/get-started/git-basics/set-up-git) before your first commit.
+
+   ```bash
+   gh auth login --web && gh auth status
+   ```
+
+6. **Sign in to Codex (full).** Choose your ChatGPT account. This login is independent of GitHub.
+
+   ```bash
+   codex login && codex login status
+   ```
+
+7. **Check local analysis.** Start JupyterLab from your project folder, then run `import scanpy, xarray, zarr` in a notebook cell.
+
+   ```bash
+   conda activate analysis && jupyter lab
+   ```
+
+8. **Finish the desktop.** [Test Zoom](https://zoom.us/test) with your camera, microphone and screen sharing. On **full**, grant Rectangle Accessibility access, activate Office and sign in to Spotify.
 
 ### Dock
 
