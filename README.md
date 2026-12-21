@@ -4,7 +4,7 @@
 
 Both profiles install Homebrew and Miniforge, create [`analysis`](analysis.yaml) if missing, and **reset Dock pins on every run**.
 
-**[Full](all.Brewfile)** includes Codex CLI.
+**[Full](all.Brewfile)** includes Codex CLI, GitHub CLI (`gh`) and Tailscale.
 
 ```bash
 setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/main/main.sh) && bash -c "$setup"
@@ -20,6 +20,15 @@ Activate the environment in a new terminal.
 
 ```bash
 conda activate analysis
+```
+
+### Tailscale (full)
+
+Sign in to Tailscale, then choose **Settings → CLI integration → Show me how → Install Now**.
+The app provides `/usr/local/bin/tailscale`. Skip the separate Homebrew formula.
+
+```bash
+type -a tailscale && tailscale status
 ```
 
 ### Dock
