@@ -79,17 +79,53 @@ open 'x-apple.systempreferences:com.apple.Notifications-Settings.extension'
 
 ## Ubuntu Desktop
 
-[Setup](ubuntu.sh) requires GNOME, x86-64 and `curl`. It installs apps, applies WhiteSur and swaps Ctrl and Super.
+Run [setup](ubuntu.sh) as your regular user in an **x86-64 Ubuntu Desktop GNOME session** with `sudo`, `curl` and Ubuntu's Universe repository enabled. If needed, install curl with `sudo apt update && sudo apt install curl`.
+
+Both profiles install 1Password, Firefox, Zoom and Miniforge. They initialize Bash and Zsh and create the same [analysis environment](analysis.yaml) as macOS if it's missing. Switching to lean leaves existing apps in place.
+
+**Every run resets Dock pins** to Files, Firefox, Calendar, Settings, Terminal and Spotify (if installed). Setup moves the Dock to the bottom, puts window buttons on the left, applies WhiteSur and swaps Ctrl and Super system-wide with keyd. It preserves a custom `/etc/keyd/default.conf` and backs up an existing `~/.config/gtk-4.0` once as `~/.config/gtk-4.0.before-WhiteSur`.
+
+**Full** adds Codex CLI, GitHub CLI, Tailscale, Spotify, Inkscape, Kiwix, ImageMagick, `tree` and `wget`. Ubuntu uses LibreOffice for Office documents and GNOME's built-in window tiling in place of Rectangle.
 
 ```bash
-setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/main/ubuntu.sh) && bash -c "$setup"
+setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/ubuntu-mac-parity/ubuntu.sh) && bash -c "$setup"
 ```
 
-Log out and back in, then connect Tailscale.
+**Lean** installs the shared apps, analysis environment and desktop settings only.
 
 ```bash
-sudo tailscale up
+setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/ubuntu-mac-parity/ubuntu.sh) && bash -c "$setup" -- lean
 ```
+
+### After installation
+
+1. **Log out and back in.** Check the Dock and keyboard. If the theme is incomplete, enable User Themes and Blur My Shell in Extension Manager. To undo the keyboard swap on a fresh setup, run `sudo systemctl disable --now keyd`.
+
+2. **Unlock 1Password** and add [1Password for Firefox](https://addons.mozilla.org/en-US/firefox/addon/1password-x-password-manager/). Ubuntu's Firefox Snap needs a separate extension sign-in. See [1Password's browser integration guide](https://support.1password.com/connect-1password-browser-app/) for shared unlock. [Test Zoom](https://zoom.us/test).
+
+3. **Check local analysis** in a new terminal. Setup checks that Scanpy, xarray, Zarr and JupyterLab import successfully.
+
+   ```bash
+   conda activate analysis && jupyter lab
+   ```
+
+4. **Connect Tailscale (full).**
+
+   ```bash
+   sudo tailscale up && tailscale status
+   ```
+
+5. **Sign in to GitHub (full)** and check the active account before cloning private repositories.
+
+   ```bash
+   gh auth login --web && gh auth status
+   ```
+
+6. **Sign in to Codex (full)** with your ChatGPT account. Sign in to Spotify separately.
+
+   ```bash
+   codex login && codex login status
+   ```
 
 ## Windows cleanup
 
