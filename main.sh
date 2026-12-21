@@ -1,70 +1,40 @@
 #!/bin/bash
 set -euo pipefail
 
-REPO_URL="https://raw.githubusercontent.com/konnorve/mac-setup/main"
-
-# ---------------------------------------------------------------------------
-# Profile selection (via argument; defaults to "all")
-# ---------------------------------------------------------------------------
-case "${1:-all}" in
-  all)  PROFILE="all.Brewfile" ;;
-  lean) PROFILE="lean.Brewfile" ;;
-  *)
-    echo "Usage: $0 [all|lean]"
-    exit 1
-    ;;
+profile=${1:-all}
+case "$profile" in
+  all|lean) ;;
+  *) echo "Usage: main.sh [all|lean]" >&2; exit 1 ;;
 esac
 
-echo "=> Using profile: $PROFILE"
-echo ""
+repo=https://raw.githubusercontent.com/konnorve/computer-setup/main
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
 
-# ---------------------------------------------------------------------------
-# Homebrew
-# ---------------------------------------------------------------------------
-if ! command -v brew &>/dev/null; then
-  echo "Installing Homebrew (you may be prompted for your password)..."
-  /bin/bash -c \
-    "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-else
-  echo "Homebrew already installed."
+# Include Homebrew's default locations on Apple Silicon and Intel.
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+if ! command -v brew >/dev/null; then
+  curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh -o "$tmp/brew.sh"
+  /bin/bash "$tmp/brew.sh"
 fi
 
-# Ensure brew is on PATH (Apple Silicon: /opt/homebrew, Intel: /usr/local)
-eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null \
-  || /usr/local/bin/brew shellenv 2>/dev/null)"
+curl -fsSL "$repo/$profile.Brewfile" -o "$tmp/Brewfile"
+brew bundle --file="$tmp/Brewfile"
 
-echo "Installing packages from ${PROFILE}..."
-curl -fsSL "${REPO_URL}/${PROFILE}" -o /tmp/Brewfile
-brew bundle --file=/tmp/Brewfile
-rm -f /tmp/Brewfile
+curl -fsSL "$repo/dock.sh" -o "$tmp/dock.sh"
+bash "$tmp/dock.sh"
 
-# ---------------------------------------------------------------------------
-# Miniforge (mamba)
-# ---------------------------------------------------------------------------
-if ! command -v mamba &>/dev/null; then
-  echo "Installing Miniforge..."
-  MINIFORGE="Miniforge3-$(uname)-$(uname -m).sh"
-  curl -fsSL -o "/tmp/${MINIFORGE}" \
-    "https://github.com/conda-forge/miniforge/releases/latest/download/${MINIFORGE}"
-  bash "/tmp/${MINIFORGE}" -b
-  rm -f "/tmp/${MINIFORGE}"
-else
-  echo "Miniforge already installed."
+miniforge="$HOME/miniforge3"
+if [[ ! -x "$miniforge/bin/conda" ]]; then
+  installer="Miniforge3-MacOSX-$(uname -m).sh"
+  curl -fsSL "https://github.com/conda-forge/miniforge/releases/latest/download/$installer" -o "$tmp/miniforge.sh"
+  bash "$tmp/miniforge.sh" -b -p "$miniforge"
 fi
 
-# Activate conda/mamba in this shell session
-eval "$("${HOME}/miniforge3/bin/conda" shell.bash hook)"
+"$miniforge/bin/conda" init zsh bash
+if [[ ! -d "$miniforge/envs/analysis" ]]; then
+  curl -fsSL "$repo/analysis.yaml" -o "$tmp/analysis.yaml"
+  "$miniforge/bin/mamba" create -y --file "$tmp/analysis.yaml" --prefix "$miniforge/envs/analysis"
+fi
 
-# Persist init for future shells
-mamba init zsh bash
-
-# ---------------------------------------------------------------------------
-# Conda environments
-# ---------------------------------------------------------------------------
-echo "Creating conda environments..."
-curl -fsSL "${REPO_URL}/analysis.yaml" -o /tmp/analysis.yaml
-mamba env create --file /tmp/analysis.yaml -y
-rm -f /tmp/analysis.yaml
-
-echo ""
-echo "Done! Restart your terminal to apply shell changes."
+echo "Open a new terminal and run: conda activate analysis"
