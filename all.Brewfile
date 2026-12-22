@@ -7,6 +7,7 @@ cask "microsoft-office"
 cask "rectangle"
 cask "spotify"
 cask "tailscale-app"
+cask "whatsapp"
 cask "zoom"
 
 brew "gh"

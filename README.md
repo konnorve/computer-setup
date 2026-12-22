@@ -2,7 +2,7 @@
 
 ## macOS
 
-Both profiles install Homebrew and Miniforge, create [`analysis`](analysis.yaml) if missing, and **reset Dock pins on every run**.
+Both profiles install Homebrew, WhatsApp and Miniforge, create [`analysis`](analysis.yaml) if missing, and **reset Dock pins on every run**.
 
 **[Full](all.Brewfile)** includes Codex CLI, GitHub CLI (`gh`) and Tailscale.
 
@@ -10,7 +10,7 @@ Both profiles install Homebrew and Miniforge, create [`analysis`](analysis.yaml)
 setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/main/main.sh) && bash -c "$setup"
 ```
 
-**[Lean](lean.Brewfile)** installs 1Password, Firefox and Zoom.
+**[Lean](lean.Brewfile)** installs 1Password, Firefox, WhatsApp and Zoom.
 
 ```bash
 setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/main/main.sh) && bash -c "$setup" -- lean
@@ -81,7 +81,7 @@ open 'x-apple.systempreferences:com.apple.Notifications-Settings.extension'
 
 Run [setup](ubuntu.sh) as your regular user in an **Ubuntu Desktop GNOME session** on x86-64 or ARM64. You'll need `sudo`, `curl` and Ubuntu's Universe repository. If needed, install curl with `sudo apt update && sudo apt install curl`.
 
-Both profiles set up 1Password, Firefox, Zoom and Miniforge. They initialize Bash and Zsh and create the same [analysis environment](analysis.yaml) as macOS if it's missing. Switching to lean leaves existing apps in place.
+Both profiles set up 1Password, Firefox, Zoom, Miniforge and a [WhatsApp Web](https://web.whatsapp.com/) launcher. They initialize Bash and Zsh and create the same [analysis environment](analysis.yaml) as macOS if it's missing. Switching to lean leaves existing apps in place.
 
 **ARM64 Chromebooks** can run either command below without Snap, including after an earlier setup stopped at `sudo: snap: command not found`. Setup keeps existing Firefox installs or uses [Mozilla's APT package](https://support.mozilla.org/en-US/kb/manually-install-firefox-linux). It verifies and installs [1Password's ARM64 archive](https://support.1password.com/install-linux/) under `/opt/1Password`. Update this archive manually. Zoom and Spotify (full) use browser shortcuts when native apps are absent. [Spotify playback](https://support.spotify.com/us/article/web-player-help/) requires browser support for protected content.
 
@@ -128,6 +128,14 @@ setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/mai
    ```bash
    codex login && codex login status
    ```
+
+## WhatsApp on Windows
+
+Install [WhatsApp](https://apps.microsoft.com/detail/9nksqgp7f2nh) from the Microsoft Store in PowerShell.
+
+```powershell
+winget install --id 9NKSQGP7F2NH --source msstore
+```
 
 ## Windows cleanup
 

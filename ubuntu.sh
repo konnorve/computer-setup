@@ -56,6 +56,8 @@ DESKTOP
 
 sudo apt-get update
 sudo apt-get install -y ca-certificates curl git gnome-calendar gpg gpg-agent xdg-utils zsh
+web_app whatsapp WhatsApp https://web.whatsapp.com/
+
 if [[ $arch == arm64 ]]; then
   if ! launcher firefox firefox_firefox org.mozilla.firefox firefox-esr >/dev/null; then
     if ! grep -Eqs '^(deb |URIs:).*https://packages\.mozilla\.org/apt' \
