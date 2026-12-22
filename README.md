@@ -90,13 +90,13 @@ Both profiles set up 1Password, Firefox, Zoom and Miniforge. They initialize Bas
 **Full** adds Codex CLI, GitHub CLI, Tailscale, Spotify, Inkscape, Kiwix, ImageMagick, `tree` and `wget`. Ubuntu uses LibreOffice for Office documents and GNOME's built-in window tiling in place of Rectangle.
 
 ```bash
-setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/ubuntu-mac-parity/ubuntu.sh) && bash -c "$setup"
+setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/main/ubuntu.sh) && bash -c "$setup"
 ```
 
 **Lean** installs the shared apps, analysis environment and desktop settings only.
 
 ```bash
-setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/ubuntu-mac-parity/ubuntu.sh) && bash -c "$setup" -- lean
+setup=$(curl -fsSL https://raw.githubusercontent.com/konnorve/computer-setup/main/ubuntu.sh) && bash -c "$setup" -- lean
 ```
 
 ### After installation
