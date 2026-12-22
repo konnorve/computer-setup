@@ -79,9 +79,11 @@ open 'x-apple.systempreferences:com.apple.Notifications-Settings.extension'
 
 ## Ubuntu Desktop
 
-Run [setup](ubuntu.sh) as your regular user in an **x86-64 Ubuntu Desktop GNOME session** with `sudo`, `curl` and Ubuntu's Universe repository enabled. If needed, install curl with `sudo apt update && sudo apt install curl`.
+Run [setup](ubuntu.sh) as your regular user in an **Ubuntu Desktop GNOME session** on x86-64 or ARM64. You'll need `sudo`, `curl` and Ubuntu's Universe repository. If needed, install curl with `sudo apt update && sudo apt install curl`.
 
-Both profiles install 1Password, Firefox, Zoom and Miniforge. They initialize Bash and Zsh and create the same [analysis environment](analysis.yaml) as macOS if it's missing. Switching to lean leaves existing apps in place.
+Both profiles set up 1Password, Firefox, Zoom and Miniforge. They initialize Bash and Zsh and create the same [analysis environment](analysis.yaml) as macOS if it's missing. Switching to lean leaves existing apps in place.
+
+**ARM64 Chromebooks** can run either command below without Snap, including after an earlier setup stopped at `sudo: snap: command not found`. Setup keeps existing Firefox installs or uses [Mozilla's APT package](https://support.mozilla.org/en-US/kb/manually-install-firefox-linux). It verifies and installs [1Password's ARM64 archive](https://support.1password.com/install-linux/) under `/opt/1Password`. Update this archive manually. Zoom and Spotify (full) use browser shortcuts when native apps are absent. [Spotify playback](https://support.spotify.com/us/article/web-player-help/) requires browser support for protected content.
 
 **Every run resets Dock pins** to Files, Firefox, Calendar, Settings, Terminal and Spotify (if installed). Setup moves the Dock to the bottom, puts window buttons on the left, applies WhiteSur and swaps Ctrl and Super system-wide with keyd. It preserves a custom `/etc/keyd/default.conf` and backs up an existing `~/.config/gtk-4.0` once as `~/.config/gtk-4.0.before-WhiteSur`.
 
